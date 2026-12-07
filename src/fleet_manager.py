@@ -5,7 +5,6 @@ class FleetManager:
     def add_ship(self, ship):
         self._ships.append(ship)
 
-    # Твої методи пошуку та сортування:
     def find_ship_by_name(self, name: str):
         for ship in self._ships:
             if ship.name.lower() == name.lower():
