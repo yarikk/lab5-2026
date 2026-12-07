@@ -25,3 +25,15 @@ class CombatShip(SpaceShip):
 
     def perform_mission(self) -> str:
         return f"Бойовий корабель '{self.name}' патрулює сектор (вогнева міць: {self._firepower})."
+
+class ExplorationShip(SpaceShip):
+    def __init__(self, name: str, fuel: float, cost: float, scan_range: float):
+        super().__init__(name, fuel, cost)
+        self._scan_range = scan_range
+
+    @property
+    def scan_range(self) -> float:
+        return self._scan_range
+
+    def perform_mission(self) -> str:
+        return f"Дослідницький корабель '{self.name}' сканує простір на відстані {self._scan_range} світлових років."
