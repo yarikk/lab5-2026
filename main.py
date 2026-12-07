@@ -1,75 +1,42 @@
-from src.library import Library
-from src.book import Book
-from src.magazine import Magazine
+from src.fleet_manager import FleetManager
+from src.ships import CargoShip, CombatShip, ExplorationShip
 
 def main():
-    # Створення бібліотеки
-    library = Library()
+    # Створення флоту
+    fleet = FleetManager()
 
-    # Додавання книг
-    book1 = Book("1984", "George Orwell", 1949, "978-0451524935")
-    book2 = Book("To Kill a Mockingbird", "Harper Lee", 1960, "978-0446310789")
-    book3 = Book("The Great Gatsby", "F. Scott Fitzgerald", 1925, "978-0743273565")
+    # Створення кораблів
+    cargo1 = CargoShip("Зоряний Віз", 100.0, 5000.0, 500)
+    combat1 = CombatShip("Грім", 80.0, 8500.0, 15)
+    explore1 = ExplorationShip("Далекий Обрій", 120.0, 6200.0, 12.5)
 
-    library.add_item(book1)
-    library.add_item(book2)
-    library.add_item(book3)
+    # Додавання кораблів у флот
+    fleet.add_ship(cargo1)
+    fleet.add_ship(combat1)
+    fleet.add_ship(explore1)
 
-    # Додавання журналів
-    magazine1 = Magazine("National Geographic", "Various", 2023, 1)
-    magazine2 = Magazine("Time", "Various", 2023, 15)
-
-    library.add_item(magazine1)
-    library.add_item(magazine2)
-
-    # Виведення всіх предметів у бібліотеці
-    print("Всі предмети в бібліотеці:")
-    for item in library._items:
-        print(item)
+    # Виведення всіх кораблів
+    print("=== Всі кораблі у флоті ===")
+    for ship in fleet._ships:
+        print(f"{ship.name}: {ship.perform_mission()}")
     print()
 
-    # Пошук за ключовим словом
-    keyword = "Orwell"
-    print(f"Результати пошуку за ключовим словом '{keyword}':")
-    for item in library.search(keyword):
-        print(item)
+    # Пошук корабля за назвою
+    search_name = "Грім"
+    print(f"=== Пошук корабля за назвою '{search_name}' ===")
+    found = fleet.find_ship_by_name(search_name)
+    if found:
+        print(f"Знайдено: {found.name} - {found.perform_mission()}")
+    else:
+        print("Корабель не знайдено.")
     print()
 
-    # Пошук за роком
-    year = 1925
-    print(f"Результати пошуку за роком {year}:")
-    for item in library.search_by_year(year):
-        print(item)
+    # Сортування кораблів за ціною
+    print("=== Сортування кораблів за ціною (від дешевих до дорогих) ===")
+    sorted_fleet = fleet.sort_ships_by_cost()
+    for ship in sorted_fleet:
+        print(f"{ship.name} (Ціна: {ship.cost} кр.)")
     print()
-
-    # Отримання всіх книг
-    print("Всі книги в бібліотеці:")
-    for book in library.get_all_books():
-        print(book)
-    print()
-
-    # Отримання всіх журналів
-    print("Всі журнали в бібліотеці:")
-    for magazine in library.get_all_magazines():
-        print(magazine)
-    print()
-
-    # Видалення предмету
-    print("Видалення 'To Kill a Mockingbird'")
-    library.remove_item(book2)
-
-    # Виведення оновленого списку предметів
-    print("Оновлений список предметів у бібліотеці:")
-    for item in library._items:
-        print(item)
-    print()
-
-    # Спроба додати неправильний тип об'єкта
-    print("Спроба додати неправильний тип об'єкта:")
-    try:
-        library.add_item("Це не об'єкт LibraryItem")
-    except TypeError as e:
-        print(f"Помилка: {e}")
 
 if __name__ == "__main__":
     main()
